@@ -1,5 +1,5 @@
 {
-  "name": "oh-my-agent",
+  "name": "@dasooul/oh-my-agent",
   "version": "0.1.0",
   "description": "Cross-agent governance layer for AI coding agents — audit, policy, context, MCP",
   "bin": {
@@ -12,6 +12,9 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Dasooul03/oh-my-agent.git"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "keywords": ["claude", "opencode", "codex", "gemini", "aider", "audit", "policy"],
   "license": "MIT"
