@@ -1,0 +1,115 @@
+{
+  "agents": {
+    "claude": {
+      "display_name": "Claude Code",
+      "binary": "claude",
+      "version_flag": "--version",
+      "version_regex": "Claude Code (\\S+)",
+      "hook_config": {
+        "path": "~/.claude/settings.json",
+        "format": "json",
+        "event_map": {
+          "PreToolUse": "tool.before",
+          "PostToolUse": "tool.after",
+          "SessionStart": "session.start",
+          "UserPromptSubmit": "prompt.user",
+          "AssistantMessage": "assistant.message",
+          "PermissionRequest": "policy.permission"
+        },
+        "hook_key_path": ["hooks", "PreToolUse"]
+      },
+      "platforms": ["windows", "darwin", "linux"]
+    },
+    "gemini": {
+      "display_name": "Gemini CLI",
+      "binary": "gemini",
+      "version_flag": "--version",
+      "version_regex": "Gemini CLI (\\S+)",
+      "hook_config": {
+        "path": "~/.gemini/settings.json",
+        "format": "json",
+        "event_map": {
+          "BeforeTool": "tool.before",
+          "AfterTool": "tool.after",
+          "BeforeAgent": "agent.before",
+          "AfterAgent": "agent.after",
+          "SessionStart": "session.start",
+          "UserPromptSubmit": "prompt.user"
+        },
+        "hook_key_path": ["hooks", "BeforeTool"]
+      },
+      "platforms": ["windows", "darwin", "linux"]
+    },
+    "opencode": {
+      "display_name": "OpenCode",
+      "binary": "opencode",
+      "version_flag": "--version",
+      "version_regex": "(\\d+\\.\\d+\\.\\d+)",
+      "fallback_paths": [
+        "${LOCALAPPDATA}\\Programs\\@opencode-aidesktop\\OpenCode.exe"
+      ],
+      "hook_config": {
+        "path": "~/.config/opencode/hook/hooks.yaml",
+        "format": "yaml",
+        "event_map": {
+          "PreToolUse": "tool.before",
+          "PostToolUse": "tool.after",
+          "session.start": "session.start",
+          "session.resume": "session.resume"
+        },
+        "hook_key_path": ["hooks", "PreToolUse"]
+      },
+      "platforms": ["windows", "darwin", "linux"]
+    },
+    "codex": {
+      "display_name": "Codex CLI",
+      "binary": "codex",
+      "version_flag": "--version",
+      "version_regex": "codex[-cli]* (\\S+)",
+      "fallback_paths": [
+        "${LOCALAPPDATA}\\OpenAI\\Codex\\bin\\codex.exe",
+        "${USERPROFILE}\\.codex\\.sandbox-bin\\codex.exe"
+      ],
+      "hook_config": {
+        "path": "~/.codex/config.toml",
+        "format": "toml",
+        "event_map": {
+          "PreToolUse": "tool.before",
+          "SessionStart": "session.start"
+        },
+        "hook_key_path": ["hooks", "PreToolUse"]
+      },
+      "platforms": ["windows", "darwin", "linux"],
+      "limitations": ["bash-only hooks (#16732) — apply_patch has no hook"]
+    },
+    "aider": {
+      "display_name": "Aider",
+      "binary": "aider",
+      "version_flag": "--version",
+      "version_regex": "aider (\\S+)",
+      "hook_config": {
+        "path": "~/.aider.chat.history.md",
+        "format": "markdown",
+        "event_map": {
+          "/bash": "tool.before",
+          "/edit": "tool.before",
+          "/run": "tool.before",
+          "/git": "tool.before",
+          "/read-only": "tool.before",
+          "/add": "tool.before",
+          "/drop": "tool.before",
+          "/commit": "tool.before",
+          "/diff": "tool.before",
+          "/undo": "tool.before",
+          "/chat-mode": "tool.before",
+          "/model": "tool.before",
+          "/read": "tool.before",
+          "/write": "tool.before"
+        },
+        "hook_key_path": ["unknown"]
+      },
+      "platforms": ["windows", "darwin", "linux"],
+      "limitations": ["readonly ingestion (no native hooks) — parsed from ~/.aider.chat.history.md"]
+    }
+  }
+}
