@@ -8,16 +8,10 @@ AI 编程代理的跨代理治理层。为 Claude Code、Gemini CLI、OpenCode�
 
 ## 给人类用户
 
-发布到 npm 后，复制以下指令给你的 AI 编程代理：
+oma 记录 AI 编程代理的所有操作、拦截危险命令、并让代理之间互相知晓彼此的工作。
 
 ```
-npm install -g oh-my-agent && oma audit install && oma policy init && oma doctor
-```
-
-如果没有 npm，可以从 GitHub 克隆并构建：
-
-```
-git clone https://github.com/Dasooul03/oh-my-agent.git && cd oh-my-agent && go build -o oma.exe . && oma audit install && oma policy init && oma doctor
+请执行 npm install -g @dasooul/oh-my-agent 安装 oh-my-agent。如果 npm 不可用，可通过 GitHub 源码构建：git clone https://github.com/Dasooul03/oh-my-agent.git。
 ```
 
 ## 给 AI 代理阅读

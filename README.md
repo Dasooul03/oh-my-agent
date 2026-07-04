@@ -8,16 +8,10 @@ Cross-agent governance layer for AI coding agents. Unified audit logging, policy
 
 ## For Humans
 
-After publishing to npm, copy and paste this to your AI coding agent:
+oma records everything your AI coding agents do, prevents dangerous commands, and keeps agents aware of each other's work.
 
 ```
-npm install -g oh-my-agent && oma audit install && oma policy init && oma doctor
-```
-
-If npm is not available, clone from GitHub and build:
-
-```
-git clone https://github.com/Dasooul03/oh-my-agent.git && cd oh-my-agent && go build -o oma.exe . && oma audit install && oma policy init && oma doctor
+Please install oh-my-agent by running npm install -g @dasooul/oh-my-agent. If npm is not available, clone from GitHub and build from source: git clone https://github.com/Dasooul03/oh-my-agent.git.
 ```
 
 ## For AI Agents
@@ -40,13 +34,13 @@ git clone https://github.com/Dasooul03/oh-my-agent.git && cd oh-my-agent && go b
 
 ## Supported Agents
 
-| Agent | Binary | Detection | Hooks | Event Types |
-|-------|--------|-----------|-------|-------------|
-| Claude Code | `claude` | PATH + standard install paths | PreToolUse, PostToolUse, SessionStart, UserPromptSubmit, PermissionRequest | `tool.before`, `tool.after`, `session.start`, `prompt.user` |
-| Gemini CLI | `gemini` | PATH + standard install paths | BeforeTool, AfterTool, SessionStart, UserPromptSubmit | `tool.before`, `tool.after`, `session.start` |
-| OpenCode | `opencode` | PATH + npm global + desktop app | PreToolUse, PostToolUse, `session.start` | `tool.before`, `tool.after` |
-| Codex CLI | `codex` | PATH + official installer path | PreToolUse, SessionStart (bash-only, [#16732](https://github.com/openai/codex/issues/16732)) | `tool.before`, `session.start` |
-| Aider | `aider` | PATH + pip install paths | None (read-only via `ingest-aider`) | `tool.before` (parsed from chat history) |
+| Agent       | Binary     | Detection                       | Hooks                                                                                        | Event Types                                                 |
+| ----------- | ---------- | ------------------------------- | -------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| Claude Code | `claude`   | PATH + standard install paths   | PreToolUse, PostToolUse, SessionStart, UserPromptSubmit, PermissionRequest                   | `tool.before`, `tool.after`, `session.start`, `prompt.user` |
+| Gemini CLI  | `gemini`   | PATH + standard install paths   | BeforeTool, AfterTool, SessionStart, UserPromptSubmit                                        | `tool.before`, `tool.after`, `session.start`                |
+| OpenCode    | `opencode` | PATH + npm global + desktop app | PreToolUse, PostToolUse, `session.start`                                                     | `tool.before`, `tool.after`                                 |
+| Codex CLI   | `codex`    | PATH + official installer path  | PreToolUse, SessionStart (bash-only, [#16732](https://github.com/openai/codex/issues/16732)) | `tool.before`, `session.start`                              |
+| Aider       | `aider`    | PATH + pip install paths        | None (read-only via `ingest-aider`)                                                          | `tool.before` (parsed from chat history)                    |
 
 ## Quick Start
 
@@ -67,6 +61,7 @@ oma policy init
 ## Commands
 
 ### `oma doctor`
+
 Self-diagnostics: agent detection, hook config status, audit directory, and policy file.
 
 ```
@@ -170,13 +165,13 @@ oma mcp uninstall
 
 #### MCP Tools
 
-| Tool | Description |
-|------|-------------|
-| `oma_audit_recent` | Recent audit events, optional agent/time filter |
-| `oma_audit_search` | Regex search across audit logs |
-| `oma_who_changed` | Find which agent last touched a file |
-| `oma_policy_status` | Current policy rules and recent blocks |
-| `oma_handoff` | Cross-agent handoff summary for a session |
+| Tool                | Description                                     |
+| ------------------- | ----------------------------------------------- |
+| `oma_audit_recent`  | Recent audit events, optional agent/time filter |
+| `oma_audit_search`  | Regex search across audit logs                  |
+| `oma_who_changed`   | Find which agent last touched a file            |
+| `oma_policy_status` | Current policy rules and recent blocks          |
+| `oma_handoff`       | Cross-agent handoff summary for a session       |
 
 ### `oma hook` (internal)
 
@@ -236,12 +231,12 @@ ask:
 
 ### Agent Hook Files
 
-| Agent | Config File | Format |
-|-------|-------------|--------|
-| Claude Code | `~/.claude/settings.json` | JSON |
-| OpenCode | `~/.config/opencode/hook/hooks.yaml` | YAML |
-| Codex CLI | `~/.codex/config.toml` | TOML |
-| Gemini CLI | `~/.gemini/settings.json` | JSON |
+| Agent       | Config File                          | Format |
+| ----------- | ------------------------------------ | ------ |
+| Claude Code | `~/.claude/settings.json`            | JSON   |
+| OpenCode    | `~/.config/opencode/hook/hooks.yaml` | YAML   |
+| Codex CLI   | `~/.codex/config.toml`               | TOML   |
+| Gemini CLI  | `~/.gemini/settings.json`            | JSON   |
 
 ### Audit Log: `~/.oma/audit/YYYY-MM-DD.jsonl`
 
@@ -254,12 +249,12 @@ ask:
 
 Built entirely with **Go's standard library** — no `go mod download`, no dependency bloat, no supply chain risk. Single-binary build with `go build` just works.
 
-| Component | What it does |
-|-----------|---------------|
-| `internal/cli/cli.go` | Command-line router — subcommand dispatch, help output |
-| `internal/mcp/` | MCP server — stdio JSON-RPC protocol implementation |
-| `internal/yaml/` | YAML subset parser — reads policy files and opencode hooks config |
-| `internal/toml/` | TOML subset parser + serializer — reads/writes codex config |
+| Component             | What it does                                                      |
+| --------------------- | ----------------------------------------------------------------- |
+| `internal/cli/cli.go` | Command-line router — subcommand dispatch, help output            |
+| `internal/mcp/`       | MCP server — stdio JSON-RPC protocol implementation               |
+| `internal/yaml/`      | YAML subset parser — reads policy files and opencode hooks config |
+| `internal/toml/`      | TOML subset parser + serializer — reads/writes codex config       |
 
 ## Agent Detection
 
