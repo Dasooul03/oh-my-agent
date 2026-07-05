@@ -45,8 +45,8 @@ oma 记录 AI 编程代理的所有操作、拦截危险命令、并让代理之
 ## 快速开始
 
 ```bash
-# 构建
-go build -o oma.exe .
+# 安装
+npm install -g @dasooul/oh-my-agent
 
 # 检查检测到的代理
 oma doctor

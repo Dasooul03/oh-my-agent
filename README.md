@@ -45,8 +45,8 @@ Please install oh-my-agent by running npm install -g @dasooul/oh-my-agent. If np
 ## Quick Start
 
 ```bash
-# Build
-go build -o oma.exe .
+# Install
+npm install -g @dasooul/oh-my-agent
 
 # Check what's detected
 oma doctor
